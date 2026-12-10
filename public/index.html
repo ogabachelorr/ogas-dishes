@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Oga's Dishes offers an authentic yet modern Nigerian culinary dining experience in Abuja. Taste rich, traditional recipes like Jollof Rice, Suya, and Egusi Soup, and reserve your table online.">
+  <meta name="keywords" content="Nigerian Restaurant, Abuja Dining, Jollof Rice, Suya, Egusi Soup, Pounded Yam, Oga's Dishes, Table Reservation">
+  <meta name="author" content="Oga's Dishes">
+  <title>Oga's Dishes | Modern Nigerian Cuisine Experience & Reservations</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Local Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Header Navigation -->
+  <header id="main-header" class="main-header">
+    <div class="header-container">
+      <a href="#" class="logo">
+        <img src="/images/logo.png" alt="Oga's Dishes Logo" class="logo-img">
+        <span class="logo-text"><span class="logo-gold">Oga's</span> Dishes</span>
+      </a>
+      
+      <nav id="nav-menu" class="nav-menu">
+        <ul>
+          <li><a href="#" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#menu" class="nav-link">Menu</a></li>
+          <li><a href="#reservation" class="nav-link">Reservations</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="#blog" class="nav-link">Blog</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="manage-booking-btn" class="btn-outline-gold" title="Manage Reservations">
+          <i class="fa-regular fa-calendar-check"></i> <span>My Booking</span>
+        </button>
+        
+        <!-- Country/Currency Selector -->
+        <div class="currency-selector-wrapper">
+          <button id="currency-select-btn" class="currency-select-btn" title="Change Currency">
+            <span id="detected-flag">🇳🇬</span> <span id="detected-currency">₦</span> <i class="fa-solid fa-chevron-down" style="font-size: 9px; margin-left: 2px;"></i>
+          </button>
+          <div id="currency-dropdown" class="currency-dropdown hidden">
+            <button type="button" class="currency-option-btn" data-currency="NGN" data-symbol="₦" data-rate="1" data-flag="🇳🇬">🇳🇬 NGN (₦)</button>
+            <button type="button" class="currency-option-btn" data-currency="USD" data-symbol="$" data-rate="0.00067" data-flag="🇺🇸">🇺🇸 USD ($)</button>
+            <button type="button" class="currency-option-btn" data-currency="GBP" data-symbol="£" data-rate="0.00053" data-flag="🇬🇧">🇬🇧 GBP (£)</button>
+            <button type="button" class="currency-option-btn" data-currency="EUR" data-symbol="€" data-rate="0.00062" data-flag="🇪🇺">🇪🇺 EUR (€)</button>
+            <button type="button" class="currency-option-btn" data-currency="KES" data-symbol="KSh " data-rate="0.094" data-flag="🇰🇪">🇰🇪 KES (KSh)</button>
+          </div>
+        </div>
+
+        <button id="cart-toggle-btn" class="cart-btn" aria-label="Open Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cart-count" class="cart-count">0</span>
+        </button>
+        <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-subtitle">Taste Nigeria, Create Lasting Memories</span>
+      <h1 class="hero-title">Authentic Nigerian Flavors<br><span class="highlight-text">Served with Excellence</span></h1>
+      <p class="hero-desc">Experience a luxurious culinary journey blending traditional West African heritage with contemporary gastronomic elegance. Every dish tells a story.</p>
+      <div class="hero-actions-group">
+        <a href="#menu" class="btn btn-primary-green">View Menu</a>
+        <a href="#reservation" class="btn btn-primary-orange">Reserve a Table</a>
+        <button id="hero-order-btn" class="btn btn-outline-white">Order Online</button>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <a href="#about" aria-label="Scroll down">
+        <span class="mouse-icon"><span class="mouse-wheel"></span></span>
+      </a>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- About Section -->
+    <section id="about" class="about-section section-padding">
+      <div class="section-container">
+        <div class="about-grid">
+          <div class="about-text-column">
+            <span class="section-tag">Our Legacy</span>
+            <h2 class="section-title">The Culinary Soul of Nigeria</h2>
+            <p class="about-paragraph">At Oga's Dishes, we bring the deep, rich flavors of Nigerian culture straight to your plate. Founded on the principle of showcasing our heritage with modern elegance, our kitchen carefully prepares each meal using time-honored techniques, freshly grounded local spices, and locally sourced ingredients.</p>
+            <p class="about-paragraph">From the fiery streets of Lagos with grilled Suya, to the warm traditional hearths cooking rich Egusi soup, our mission is to create a welcoming and premium atmosphere where every meal is a celebration of flavor, unity, and exceptional hospitality.</p>
+            
+            <div class="about-features">
+              <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-pepper-hot"></i></div>
+                <div>
+                  <h3>Authentic Ingredients</h3>
+                  <p>Directly sourced locust beans (iru), yaji, and fresh scotch bonnets.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-mortar-pestle"></i></div>
+                <div>
+                  <h3>Masterful Cooking</h3>
+                  <p>Recipes passed down generations and polished by modern culinary artists.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="about-image-column">
+            <div class="about-image-wrapper">
+              <img src="/images/egusi_pounded_yam.png" alt="Oga's Dishes fine dining ambiance" class="about-main-img">
+              <div class="about-badge-card">
+                <span class="badge-num">100%</span>
+                <span class="badge-txt">Authentic Nigerian Cuisine</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Dishes Section -->
+    <section id="featured" class="featured-section section-padding bg-dark-alt">
+      <div class="section-container">
+        <div class="section-header-center">
+          <span class="section-tag text-orange">Chef Recommendations</span>
+          <h2 class="section-title text-light">Our Signature Delicacies</h2>
+          <div class="title-underline"></div>
+        </div>
+        
+        <div class="featured-carousel-wrapper">
+          <button id="prev-featured-btn" class="carousel-nav-btn prev" aria-label="Previous Featured Dish">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          
+          <div id="featured-carousel" class="featured-carousel">
+            <!-- Featured Card 1 -->
+            <div class="featured-card">
+              <div class="featured-card-image">
+                <img src="/images/jollof_feast.png" alt="Royal Jollof Feast">
+                <span class="featured-tag">Signature</span>
+              </div>
+              <div class="featured-card-body">
+                <h3>Royal Jollof Feast</h3>
+                <p>Smoky, long-grain Jollof rice cooked in a rich tomato and bell pepper base, served with sweet plantains and grilled chicken.</p>
+                <div class="featured-card-footer">
+                  <span class="price" data-base-price="6500">₦6,500</span>
+                  <button class="btn-add-cart-direct" data-id="rice-jollof">Add to Order</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Featured Card 2 -->
+            <div class="featured-card">
+              <div class="featured-card-image">
+                <img src="/images/suya_grill.png" alt="Spiced Beef Suya">
+                <span class="featured-tag">Popular</span>
+              </div>
+              <div class="featured-card-body">
+                <h3>Spiced Beef Suya</h3>
+                <p>Thinly sliced beef marinated in spicy yaji rub (roasted peanuts, ginger, cayenne), skewered and chargrilled to smoky perfection.</p>
+                <div class="featured-card-footer">
+                  <span class="price" data-base-price="5500">₦5,500</span>
+                  <button class="btn-add-cart-direct" data-id="grill-suya">Add to Order</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Featured Card 3 -->
+            <div class="featured-card">
+              <div class="featured-card-image">
+                <img src="/images/egusi_pounded_yam.png" alt="Grand Egusi & Pounded Yam">
+                <span class="featured-tag">Heritage</span>
+              </div>
+              <div class="featured-card-body">
+                <h3>Grand Egusi & Pounded Yam</h3>
+                <p> Melon seed soup cooked with spinach, stockfish, shaki, and assorted beef, served with smooth, hot pounded yam.</p>
+                <div class="featured-card-footer">
+                  <span class="price" data-base-price="8500">₦8,500</span>
+                  <button class="btn-add-cart-direct" data-id="soup-egusi">Add to Order</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <button id="next-featured-btn" class="carousel-nav-btn next" aria-label="Next Featured Dish">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section id="menu" class="menu-section section-padding">
+      <div class="section-container">
+        <div class="section-header-center">
+          <span class="section-tag">Taste the Tradition</span>
+          <h2 class="section-title">Explore Our Culinary Menu</h2>
+          <div class="title-underline"></div>
+        </div>
+
+        <!-- Category Menu Filter Tabs -->
+        <div class="menu-tabs-wrapper">
+          <div id="menu-tabs" class="menu-tabs">
+            <button class="menu-tab-btn active" data-category="all">All Dishes</button>
+            <button class="menu-tab-btn" data-category="rice">Rice Dishes</button>
+            <button class="menu-tab-btn" data-category="soups-swallows">Soups & Swallows</button>
+            <button class="menu-tab-btn" data-category="grills-suya">Grills & Suya</button>
+            <button class="menu-tab-btn" data-category="snacks">Snacks & Street Food</button>
+            <button class="menu-tab-btn" data-category="desserts">Desserts</button>
+            <button class="menu-tab-btn" data-category="beverages">Beverages</button>
+          </div>
+        </div>
+
+        <!-- Menu Cards Grid -->
+        <div id="menu-grid" class="menu-grid">
+          <!-- Dynamically populated by JavaScript -->
+          <div class="menu-loader">
+            <i class="fa-solid fa-circle-notch fa-spin"></i> Loading Oga's Specials...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Online Reservation Section -->
+    <section id="reservation" class="reservation-section section-padding bg-dark">
+      <div class="reservation-overlay"></div>
+      <div class="section-container relative-z">
+        <div class="reservation-grid">
+          <div class="reservation-info-col">
+            <span class="section-tag text-orange">Premium Dining</span>
+            <h2 class="section-title text-light">Reserve Your Table Experience</h2>
+            <p class="reservation-info-desc">Whether it’s a family gathering, business lunch, or romantic dinner, we set the perfect stage. Reserve online and receive an instant booking ticket with a QR code directly to your email.</p>
+            
+            <div class="reservation-highlights">
+              <div class="r-highlight-item">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                  <h4>Opening Hours</h4>
+                  <p>Mon - Sun: 11:00 AM - 11:00 PM</p>
+                </div>
+              </div>
+              <div class="r-highlight-item">
+                <i class="fa-solid fa-champagne-glasses"></i>
+                <div>
+                  <h4>Private Events</h4>
+                  <p>Book private rooms for corporate groups up to 40 guests.</p>
+                </div>
+              </div>
+              <div class="r-highlight-item">
+                <i class="fa-solid fa-phone-volume"></i>
+                <div>
+                  <h4>Booking Support</h4>
+                  <p>Call hello desk: +234 812 345 6789</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="reservation-form-col">
+            <div class="glass-booking-card">
+              <h3>Secure Booking Engine</h3>
+              <p class="card-subtitle">Real-time slot availability check</p>
+              
+              <form id="booking-form" class="booking-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="booking-name"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <input type="text" id="booking-name" required placeholder="John Doe">
+                  </div>
+                  <div class="form-group">
+                    <label for="booking-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                    <input type="email" id="booking-email" required placeholder="johndoe@example.com">
+                  </div>
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="booking-phone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+                    <input type="tel" id="booking-phone" required placeholder="e.g. +234 803 123 4567">
+                  </div>
+                  <div class="form-group">
+                    <label for="booking-guests"><i class="fa-solid fa-users"></i> Number of Guests</label>
+                    <select id="booking-guests" required>
+                      <option value="1">1 Person</option>
+                      <option value="2" selected>2 People</option>
+                      <option value="4">4 People</option>
+                      <option value="6">6 People</option>
+                      <option value="8">8 People</option>
+                      <option value="10">10+ People</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="booking-date"><i class="fa-solid fa-calendar"></i> Date</label>
+                    <input type="date" id="booking-date" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="booking-time"><i class="fa-solid fa-clock"></i> Time Slot</label>
+                    <select id="booking-time" required>
+                      <option value="">Select Time Slot</option>
+                      <option value="12:00 PM">12:00 PM (Lunch)</option>
+                      <option value="01:30 PM">01:30 PM (Lunch)</option>
+                      <option value="03:00 PM">03:00 PM (Afternoon)</option>
+                      <option value="05:30 PM">05:30 PM (Dinner)</option>
+                      <option value="07:00 PM">07:00 PM (Dinner)</option>
+                      <option value="08:30 PM">08:30 PM (Dinner)</option>
+                      <option value="10:00 PM">10:00 PM (Late Night)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="booking-notes"><i class="fa-solid fa-pencil"></i> Special Dietary Notes / Request</label>
+                  <textarea id="booking-notes" rows="2" placeholder="Let us know if you require wheelchair access, birthdays setup, etc."></textarea>
+                </div>
+
+                <button type="submit" id="booking-submit-btn" class="btn-primary-orange w-full">
+                  <span>Confirm Reservation</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Food Gallery Section -->
+    <section id="gallery" class="gallery-section section-padding">
+      <div class="section-container">
+        <div class="section-header-center">
+          <span class="section-tag">Visual Feast</span>
+          <h2 class="section-title">Oga’s Cuisine & Ambiance Gallery</h2>
+          <div class="title-underline"></div>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item" data-index="0">
+            <img src="/images/hero_delicacy.png" alt="Smoky Jollof Rice platter with fried plantain and chicken leg">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+              <span>Royal Jollof Platter</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-index="1">
+            <img src="/images/suya_grill.png" alt="Succulent chargrilled beef Suya skewers garnished with raw onions">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+              <span>Chargrilled Beef Suya</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-index="2">
+            <img src="/images/egusi_pounded_yam.png" alt="A warm stoneware bowl of Egusi soup with side of smooth Pounded Yam">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+              <span>Authentic Egusi & Swallow</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-index="3">
+            <img src="/images/puff_puff_bowl.png" alt="Golden circular fried Puff Puff treats in a bowl dusted with sugar">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+              <span>Golden Sweet Puff Puff</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-index="4">
+            <img src="/images/jollof_feast.png" alt="Seeded food presentation Jollof Feast">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+              <span>Gourmet Presentation</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-index="5">
+            <img src="/images/suya_grill.png" alt="Suya grills on display close-up shot">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+              <span>Fiery Street Grills</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews-section section-padding bg-dark-alt">
+      <div class="section-container">
+        <div class="reviews-grid">
+          <div class="reviews-left-col">
+            <span class="section-tag text-orange">Guest Feedback</span>
+            <h2 class="section-title text-light">What Our Patrons Say</h2>
+            <p class="reviews-desc">We take pride in our service and flavors. Read testimonials from our dear diners, and write your own review to share your Oga's Dishes experience with the world!</p>
+            
+            <div class="rating-box">
+              <span class="large-rating">4.8</span>
+              <div class="rating-stars-group">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                <p>Based on over 500+ guest reviews</p>
+              </div>
+            </div>
+
+            <button id="add-review-trigger-btn" class="btn-outline-gold">Write A Review</button>
+          </div>
+          
+          <div class="reviews-right-col">
+            <div id="reviews-carousel" class="reviews-carousel-list">
+              <!-- Dynamically populated by JS -->
+              <div class="review-card-loader"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading guest reviews...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog & Food Culture Section -->
+    <section id="blog" class="blog-section section-padding">
+      <div class="section-container">
+        <div class="section-header-center">
+          <span class="section-tag">Blog & Food Culture</span>
+          <h2 class="section-title">Nigerian Culinary Insights</h2>
+          <div class="title-underline"></div>
+        </div>
+
+        <div id="blog-grid" class="blog-grid">
+          <!-- Dynamically populated by JS -->
+          <div class="menu-loader">
+            <i class="fa-solid fa-circle-notch fa-spin"></i> Loading cultural articles...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="contact-section section-padding bg-dark-alt">
+      <div class="section-container">
+        <div class="contact-grid">
+          <div class="contact-form-col">
+            <span class="section-tag text-orange">Get in Touch</span>
+            <h2 class="section-title text-light">Send Us a Message</h2>
+            
+            <form id="contact-form" class="contact-form">
+              <div class="form-group">
+                <label for="contact-name">Name</label>
+                <input type="text" id="contact-name" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" required placeholder="johndoe@example.com">
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" required placeholder="Inquiry about catering, reservation, etc.">
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" rows="4" required placeholder="Write your message here..."></textarea>
+              </div>
+              <button type="submit" class="btn-primary-orange">Send Message <i class="fa-regular fa-paper-plane"></i></button>
+            </form>
+          </div>
+          
+          <div class="contact-info-col">
+            <span class="section-tag text-green">Find Us</span>
+            <h2 class="section-title text-light">Our Restaurant Location</h2>
+            
+            <div class="contact-details-list">
+              <div class="contact-detail-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <h4>Address</h4>
+                  <p>45 Adetokunbo Ademola Crescent, Wuse II, Abuja, Nigeria</p>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                  <h4>Phone</h4>
+                  <p>+234 812 345 6789 | +234 901 234 5678</p>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                  <h4>Email</h4>
+                  <p>hello@ogasdishes.com | reservations@ogasdishes.com</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mock Interactive Map -->
+            <div class="mock-map-container">
+              <div class="mock-map">
+                <div class="map-pin">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span class="map-tooltip">Oga's Dishes Wuse II</span>
+                </div>
+              </div>
+              <div class="map-overlay-info">
+                <span><i class="fa-regular fa-clock"></i> Open Today: 11:00 AM - 11:00 PM</span>
+                <a href="https://maps.google.com" target="_blank" class="btn-map-dir">Get Directions</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="section-container">
+      <div class="footer-top-grid">
+        <div class="footer-col-about">
+          <div class="footer-logo">
+            <img src="/images/logo.png" alt="Oga's Dishes Logo" class="footer-logo-img">
+            <h3>Oga's Dishes</h3>
+          </div>
+          <p class="tagline">“Taste Nigeria, Reserve Your Experience, Create Lasting Memories.”</p>
+          <p class="about-desc">Bridging the delicious gap between authentic Nigerian meals and luxury restaurant experiences. We invite you to dine and savor history.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About Our Story</a></li>
+            <li><a href="#menu">Menu & Delicacies</a></li>
+            <li><a href="#reservation">Table Reservations</a></li>
+            <li><a href="#gallery">Food Gallery</a></li>
+            <li><a href="#blog">Blog & Culture</a></li>
+            <li><a href="#" id="footer-admin-link" style="color: var(--accent-gold-light); font-weight: 600;"><i class="fa-solid fa-lock" style="font-size: 10px; margin-right: 2px;"></i> Staff Portal</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col-hours">
+          <h4>Business Hours</h4>
+          <table class="hours-table">
+            <tr><td>Monday</td><td>11:00 AM - 11:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>11:00 AM - 11:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>11:00 AM - 11:00 PM</td></tr>
+            <tr><td>Thursday</td><td>11:00 AM - 11:00 PM</td></tr>
+            <tr><td>Friday</td><td>11:00 AM - 12:00 AM</td></tr>
+            <tr><td>Saturday</td><td>11:00 AM - 12:00 AM</td></tr>
+            <tr><td>Sunday</td><td>11:00 AM - 11:00 PM</td></tr>
+          </table>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2026 Oga's Dishes. Crafted with pride. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+
+  <!-- 1. Cart Drawer Modal (Right Sidebar) -->
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+    <div class="cart-drawer-content">
+      <div class="cart-header">
+        <h3>Your Culinary Basket</h3>
+        <button id="cart-close-btn" class="close-btn" aria-label="Close Cart"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="cart-body">
+        <div id="cart-items-list" class="cart-items-list">
+          <!-- Dynamically populated -->
+          <div class="empty-cart-message">
+            <i class="fa-solid fa-utensils"></i>
+            <p>Your basket is empty. Browse the menu to add delicious delicacies.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="cart-footer">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="cart-price-bold">₦0</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Service Fee (VAT incl.)</span>
+          <span id="cart-service-fee" class="cart-price-bold">₦500</span>
+        </div>
+        <div class="cart-summary-row total">
+          <span>Estimated Total</span>
+          <span id="cart-total" class="cart-price-accent">₦0</span>
+        </div>
+        
+        <button id="cart-checkout-btn" class="btn-primary-orange w-full" disabled>Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Checkout Modal -->
+  <div id="checkout-modal" class="modal">
+    <div class="modal-overlay" id="checkout-overlay"></div>
+    <div class="modal-content medium-width">
+      <div class="modal-header">
+        <h3>Online Order Checkout</h3>
+        <button class="close-modal-btn" id="close-checkout-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <form id="checkout-form" class="modal-form">
+        <div class="form-group">
+          <label for="order-name">Full Name</label>
+          <input type="text" id="order-name" required placeholder="John Doe">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="order-email">Email Address</label>
+            <input type="email" id="order-email" required placeholder="johndoe@example.com">
+          </div>
+          <div class="form-group">
+            <label for="order-phone">Phone Number</label>
+            <input type="tel" id="order-phone" required placeholder="e.g. +234 803 123 4567">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Service Type</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="order-type" value="pickup" checked> <span><i class="fa-solid fa-store"></i> Restaurant Pickup</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="order-type" value="delivery"> <span><i class="fa-solid fa-truck"></i> Home Delivery</span>
+            </label>
+          </div>
+        </div>
+        
+        <div id="delivery-address-group" class="form-group hidden">
+          <label for="order-address">Delivery Address</label>
+          <textarea id="order-address" rows="2" placeholder="Street Name, Area, Estate, House Number"></textarea>
+        </div>
+
+        <div class="payment-terms-box">
+          <p><i class="fa-solid fa-circle-info"></i> <strong>Pay on Fulfillment:</strong> For security and reliability, we accept Cash, POS, or Bank Transfer upon food arrival or restaurant pickup.</p>
+        </div>
+
+        <button type="submit" class="btn-primary-green w-full">Submit Food Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Reservation Confirmation / Receipt Ticket Modal -->
+  <div id="ticket-modal" class="modal">
+    <div class="modal-overlay" id="ticket-overlay"></div>
+    <div class="modal-content ticket-width">
+      <div class="modal-header hide-border">
+        <button class="close-modal-btn" id="close-ticket-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="ticket-card" id="ticket-card-element">
+        <div class="ticket-header-brand">
+          <h2>OGA'S DISHES</h2>
+          <p>Table Reservation Ticket</p>
+        </div>
+        
+        <div class="ticket-body">
+          <div class="ticket-status-stamp">CONFIRMED</div>
+          
+          <div class="ticket-details-grid">
+            <div>
+              <span class="detail-label">GUEST</span>
+              <span id="ticket-guest-name" class="detail-value">---</span>
+            </div>
+            <div>
+              <span class="detail-label">BOOKING CODE</span>
+              <span id="ticket-booking-code" class="detail-value gold">---</span>
+            </div>
+            <div>
+              <span class="detail-label">DATE</span>
+              <span id="ticket-date" class="detail-value">---</span>
+            </div>
+            <div>
+              <span class="detail-label">TIME SLOT</span>
+              <span id="ticket-time" class="detail-value">---</span>
+            </div>
+            <div>
+              <span class="detail-label">GUESTS COUNT</span>
+              <span id="ticket-guests-count" class="detail-value">---</span>
+            </div>
+            <div>
+              <span class="detail-label">PHONE</span>
+              <span id="ticket-phone" class="detail-value">---</span>
+            </div>
+          </div>
+          
+          <div class="ticket-qr-block">
+            <img id="ticket-qr-image" src="" alt="Booking QR Code">
+            <p>Show this code to the receptionist upon arrival.</p>
+          </div>
+        </div>
+        
+        <div class="ticket-footer-brand">
+          <p><i class="fa-solid fa-location-dot"></i> 45 Adetokunbo Ademola Crescent, Wuse II, Abuja</p>
+        </div>
+      </div>
+      
+      <div id="debug-email-section" class="debug-email-section hidden">
+        <p><i class="fa-solid fa-envelope-open-text text-orange"></i> <strong>Developer Test Link:</strong> An Ethereal mail notification was simulated. View the fully rendered styled email here:</p>
+        <a id="debug-email-link" href="#" target="_blank" class="btn-debug-email-view">Open Test Email Panel</a>
+      </div>
+
+      <div class="modal-actions-group">
+        <button id="print-ticket-btn" class="btn-primary-green"><i class="fa-solid fa-print"></i> Print Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Manage Reservations/Orders Dashboard Modal (Edit / Cancel Portal) -->
+  <div id="manage-booking-modal" class="modal">
+    <div class="modal-overlay" id="manage-booking-overlay"></div>
+    <div class="modal-content medium-width">
+      <div class="modal-header">
+        <h3>Manage Booking or Order</h3>
+        <button class="close-modal-btn" id="close-manage-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="modal-body-content">
+        <!-- Step 1: Lookup Booking/Order -->
+        <div id="booking-lookup-step" class="booking-lookup-step">
+          <p class="manage-instruction">Enter your reservation code (e.g., OGA-123456) or food order reference (e.g., OGA-ORDER-123456) to retrieve status.</p>
+          <div class="lookup-input-group">
+            <input type="text" id="lookup-code-input" placeholder="OGA-XXXXXX or OGA-ORDER-XXXXXX" required>
+            <button id="lookup-submit-btn" class="btn-primary-orange">Retrieve</button>
+          </div>
+          <div id="lookup-error" class="lookup-error hidden"></div>
+        </div>
+
+        <!-- Step 2: Display & Manage Booking Details -->
+        <div id="booking-edit-step" class="booking-edit-step hidden">
+          <div class="active-booking-summary">
+            <span class="booking-tag confirmed" id="edit-status-badge">Confirmed</span>
+            <h4>Booking Code: <span id="edit-code-text" class="text-gold">---</span></h4>
+          </div>
+          
+          <form id="edit-booking-form" class="edit-booking-form modal-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="edit-name">Name</label>
+                <input type="text" id="edit-name" required>
+              </div>
+              <div class="form-group">
+                <label for="edit-phone">Phone</label>
+                <input type="tel" id="edit-phone" required>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="edit-guests">Guests</label>
+                <select id="edit-guests" required>
+                  <option value="1">1 Person</option>
+                  <option value="2">2 People</option>
+                  <option value="4">4 People</option>
+                  <option value="6">6 People</option>
+                  <option value="8">8 People</option>
+                  <option value="10">10+ People</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="edit-date">Date</label>
+                <input type="date" id="edit-date" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-time">Time Slot</label>
+              <select id="edit-time" required>
+                <option value="12:00 PM">12:00 PM (Lunch)</option>
+                <option value="01:30 PM">01:30 PM (Lunch)</option>
+                <option value="03:00 PM">03:00 PM (Afternoon)</option>
+                <option value="05:30 PM">05:30 PM (Dinner)</option>
+                <option value="07:00 PM">07:00 PM (Dinner)</option>
+                <option value="08:30 PM">08:30 PM (Dinner)</option>
+                <option value="10:00 PM">10:00 PM (Late Night)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-notes">Notes</label>
+              <textarea id="edit-notes" rows="2"></textarea>
+            </div>
+
+            <div class="edit-actions-row">
+              <button type="button" id="cancel-booking-btn" class="btn-danger">Cancel Booking</button>
+              <button type="submit" class="btn-primary-green">Save Modifications</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 3: Display Order Tracker (for customers) -->
+        <div id="order-tracker-step" class="booking-edit-step hidden">
+          <div class="active-booking-summary" style="margin-bottom: 20px;">
+            <span class="booking-tag" id="track-order-status-badge">Preparing</span>
+            <h4>Order Reference: <span id="track-order-code-text" class="text-gold">---</span></h4>
+          </div>
+          
+          <div class="smtp-status-box" style="display: flex; flex-direction: column; gap: 10px; padding: 15px; margin-bottom: 20px; border: 1px solid var(--border-dark); background-color: rgba(255,255,255,0.02); border-radius: 8px;">
+            <div style="display: flex; justify-content: space-between; font-size: 14px;">
+              <span>Customer Name:</span>
+              <strong id="track-order-name">---</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 14px;">
+              <span>Service Type:</span>
+              <strong id="track-order-type" style="text-transform: uppercase;">---</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 14px;" id="track-order-address-row">
+              <span>Delivery Address:</span>
+              <strong id="track-order-address">---</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 14px;">
+              <span>Total Price:</span>
+              <strong id="track-order-total" class="text-gold">---</strong>
+            </div>
+          </div>
+
+          <!-- Rider Assignment Card -->
+          <div id="track-rider-box" class="smtp-status-box hidden" style="border: 1px solid var(--accent-gold); padding: 15px; background-color: rgba(212, 175, 55, 0.05); border-radius: 8px;">
+            <h4 style="color: var(--accent-gold-light); font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; font-family: var(--font-heading);">
+              <i class="fa-solid fa-motorcycle text-gold"></i> Assigned Delivery Rider
+            </h4>
+            <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px;">
+              <div style="display: flex; justify-content: space-between;">
+                <span>Rider Name:</span>
+                <strong id="track-rider-name">---</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Rider Phone:</span>
+                <strong id="track-rider-phone">---</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Vehicle / Plate:</span>
+                <strong id="track-rider-vehicle">---</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unassigned Rider Message -->
+          <div id="track-rider-pending-box" class="smtp-status-box hidden" style="border: 1px solid var(--border-dark); padding: 15px; background-color: rgba(255,255,255,0.02); text-align: center; border-radius: 8px;">
+            <i class="fa-solid fa-clock-rotate-left" style="color: var(--accent-gold-light); font-size: 20px; margin-bottom: 8px;"></i>
+            <p style="font-size: 13px; color: var(--text-muted-light); margin: 0;">We are preparing your meal. A delivery rider will be assigned shortly.</p>
+          </div>
+
+          <div class="edit-actions-row" style="margin-top: 20px; justify-content: center;">
+            <button type="button" id="close-tracker-btn" class="btn btn-primary-green" style="padding: 10px 30px;">Close Tracker</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Add Review Modal -->
+  <div id="review-modal" class="modal">
+    <div class="modal-overlay" id="review-overlay"></div>
+    <div class="modal-content medium-width">
+      <div class="modal-header">
+        <h3>Share Your Dining Experience</h3>
+        <button class="close-modal-btn" id="close-review-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <form id="review-submit-form" class="modal-form">
+        <div class="form-group">
+          <label for="review-name">Your Name</label>
+          <input type="text" id="review-name" required placeholder="Amina Bello">
+        </div>
+        
+        <div class="form-group">
+          <label>Your Rating</label>
+          <div class="star-rating-select">
+            <input type="radio" id="star5" name="review-rating" value="5" checked><label for="star5" title="5 stars"><i class="fa-solid fa-star"></i></label>
+            <input type="radio" id="star4" name="review-rating" value="4"><label for="star4" title="4 stars"><i class="fa-solid fa-star"></i></label>
+            <input type="radio" id="star3" name="review-rating" value="3"><label for="star3" title="3 stars"><i class="fa-solid fa-star"></i></label>
+            <input type="radio" id="star2" name="review-rating" value="2"><label for="star2" title="2 stars"><i class="fa-solid fa-star"></i></label>
+            <input type="radio" id="star1" name="review-rating" value="1"><label for="star1" title="1 star"><i class="fa-solid fa-star"></i></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="review-dish-select">Favorite Dish ordered (Optional)</label>
+          <select id="review-dish-select">
+            <option value="General Experience">General Restaurant Experience</option>
+            <option value="Royal Jollof Feast">Royal Jollof Feast</option>
+            <option value="Grand Egusi & Pounded Yam">Grand Egusi & Pounded Yam</option>
+            <option value="Spiced Beef Suya">Spiced Beef Suya</option>
+            <option value="Golden Puff Puff Bowl">Golden Puff Puff Bowl</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="review-comment">Review Comments</label>
+          <textarea id="review-comment" rows="4" required placeholder="Tell us about the flavors, service, and atmosphere..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary-orange w-full">Publish Review</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Gallery Lightbox Modal -->
+  <div id="lightbox-modal" class="lightbox-modal">
+    <div class="lightbox-overlay" id="lightbox-overlay"></div>
+    <div class="lightbox-content-wrapper">
+      <button class="lightbox-close-btn" id="close-lightbox-btn"><i class="fa-solid fa-xmark"></i></button>
+      <button class="lightbox-nav-btn prev" id="lightbox-prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+      
+      <div class="lightbox-media-container">
+        <img id="lightbox-img" src="" alt="Gallery Image Expanded">
+        <p id="lightbox-caption" class="lightbox-caption">Caption</p>
+      </div>
+      
+      <button class="lightbox-nav-btn next" id="lightbox-next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <!-- 7. Unified Staff Admin Portal Modal -->
+  <div id="admin-portal-modal" class="modal">
+    <div class="modal-overlay" id="admin-portal-overlay"></div>
+    <div class="modal-content admin-modal-width" style="background-color: var(--bg-dark-alt); color: var(--text-light); max-width: 1100px; width: 95%; height: 85vh; border: 1px solid var(--border-dark); overflow: hidden;">
+      <div class="modal-header hide-border" style="padding: 15px 20px 0 20px;">
+        <h3 style="color: var(--accent-gold-light); font-size: 20px; font-family: var(--font-heading);"><i class="fa-solid fa-user-shield"></i> Staff Admin Portal</h3>
+        <button class="close-modal-btn" id="close-admin-portal-btn" style="color: var(--text-light);"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Authentication Panel -->
+      <div id="admin-login-step" class="admin-login-step" style="padding: 40px; display: flex; align-items: center; justify-content: center; height: calc(100% - 50px);">
+        <div class="login-card glass-booking-card" style="width: 100%; max-width: 400px; padding: 30px; border: 1px solid var(--border-dark);">
+          <div class="login-header text-center">
+            <h2 style="color: var(--accent-gold-light); margin-bottom: 5px; font-size: 24px;">OGA'S DISHES</h2>
+            <p style="color: var(--text-muted-light); font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Security Authentication</p>
+          </div>
+          
+          <form id="admin-login-form" class="modal-form" style="padding-top: 20px;">
+            <div class="form-group">
+              <label for="admin-passcode-input" style="color: var(--text-muted-light);"><i class="fa-solid fa-lock text-gold"></i> Enter Passcode</label>
+              <input type="password" id="admin-passcode-input" placeholder="••••••••" required style="text-align: center; font-size: 18px; letter-spacing: 4px; color: var(--text-light); background-color: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+            </div>
+            <div id="login-error-msg" class="lookup-error hidden" style="margin-top: 15px; background-color: #842029; color: #f8d7da; border: none; font-size: 13px;">Incorrect passcode. Try again.</div>
+            <button type="submit" class="btn-primary-orange w-full" style="margin-top: 25px;">Authenticate <i class="fa-solid fa-key"></i></button>
+            
+            <div class="text-center" style="margin-top: 15px; border-top: 1px solid var(--border-dark); padding-top: 15px;">
+              <p style="font-size: 12px; color: var(--text-muted-light); margin-bottom: 8px;">Reviewing my work? Use the demo access:</p>
+              <button type="button" id="demo-login-btn" class="btn btn-outline-white w-full" style="padding: 6px; font-size: 12px; height: auto; display: flex; align-items: center; justify-content: center; gap: 8px;"><i class="fa-solid fa-magic text-gold"></i> Quick Demo Access (Passcode: admin)</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard Container (Hidden until logged in) -->
+      <div id="admin-dashboard-step" class="admin-dashboard-step hidden" style="height: calc(100% - 50px); display: flex; flex-direction: column;">
+        <div class="admin-modal-layout" style="display: flex; height: 100%; overflow: hidden;">
+          
+          <!-- Sidebar Navigation -->
+          <aside class="admin-modal-sidebar" style="width: 220px; background-color: var(--bg-dark); border-right: 1px solid var(--border-dark); display: flex; flex-direction: column; flex-shrink: 0; padding-top: 20px;">
+            <nav class="sidebar-nav" style="flex-grow: 1;">
+              <ul style="list-style: none; padding: 0 15px; display: flex; flex-direction: column; gap: 8px;">
+                <li><button class="sidebar-tab-btn active" data-tab="overview"><i class="fa-solid fa-chart-line"></i> Dashboard</button></li>
+                <li><button class="sidebar-tab-btn" data-tab="reservations"><i class="fa-regular fa-calendar-days"></i> Bookings</button></li>
+                <li><button class="sidebar-tab-btn" data-tab="orders"><i class="fa-solid fa-receipt"></i> Orders</button></li>
+                <li><button class="sidebar-tab-btn" data-tab="riders"><i class="fa-solid fa-motorcycle"></i> Riders</button></li>
+                <li><button class="sidebar-tab-btn" data-tab="reviews"><i class="fa-regular fa-star"></i> Reviews</button></li>
+                <li><button class="sidebar-tab-btn" data-tab="settings"><i class="fa-solid fa-sliders"></i> SMTP Settings</button></li>
+              </ul>
+            </nav>
+            <div style="padding: 15px; border-top: 1px solid var(--border-dark);">
+              <button id="admin-logout-btn" class="btn-danger w-full" style="padding: 10px; font-size: 13px;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+          </aside>
+
+          <!-- Main Content -->
+          <div class="admin-modal-main" style="flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; background-color: var(--bg-dark-alt);">
+            <header class="admin-top-nav" style="height: 50px; background-color: var(--bg-dark); border-bottom: 1px solid var(--border-dark); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; flex-shrink: 0;">
+              <h4 id="admin-current-tab-title" style="font-size: 15px; color: var(--text-light); margin: 0;">Dashboard Overview</h4>
+              <span class="admin-profile" style="font-size: 12px; color: var(--text-muted-light);"><i class="fa-solid fa-user-shield text-gold"></i> Admin</span>
+            </header>
+
+            <div class="admin-modal-content-views" style="flex-grow: 1; padding: 25px; overflow-y: auto;">
+              
+              <!-- Tab 1: Overview Dashboard -->
+              <div id="tab-overview" class="admin-tab-content active">
+                <div class="admin-stats-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px;">
+                  <div class="stat-card" style="padding: 15px; gap: 15px;">
+                    <div class="stat-icon bg-green-dim" style="width: 44px; height: 44px; font-size: 18px;"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                      <span class="stat-label" style="font-size: 10px;">Reservations</span>
+                      <h3 id="stat-total-bookings" style="font-size: 20px;">0</h3>
+                    </div>
+                  </div>
+                  <div class="stat-card" style="padding: 15px; gap: 15px;">
+                    <div class="stat-icon bg-gold-dim" style="width: 44px; height: 44px; font-size: 18px;"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <div class="stat-info">
+                      <span class="stat-label" style="font-size: 10px;">Seated Today</span>
+                      <h3 id="stat-checked-in" style="font-size: 20px;">0</h3>
+                    </div>
+                  </div>
+                  <div class="stat-card" style="padding: 15px; gap: 15px;">
+                    <div class="stat-icon bg-orange-dim" style="width: 44px; height: 44px; font-size: 18px;"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                    <div class="stat-info">
+                      <span class="stat-label" style="font-size: 10px;">Pending Orders</span>
+                      <h3 id="stat-pending-orders" style="font-size: 20px;">0</h3>
+                    </div>
+                  </div>
+                  <div class="stat-card" style="padding: 15px; gap: 15px;">
+                    <div class="stat-icon bg-purple-dim" style="width: 44px; height: 44px; font-size: 18px;"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="stat-info">
+                      <span class="stat-label" style="font-size: 10px;">Revenue</span>
+                      <h3 id="stat-total-revenue" style="font-size: 20px;">₦0</h3>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dashboard-details-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                  <div class="dashboard-details-card" style="padding: 20px;">
+                    <h3 style="font-size: 16px;">Recent Bookings</h3>
+                    <div class="table-responsive mt-15">
+                      <table class="admin-table">
+                        <thead>
+                          <tr>
+                            <th>Ref</th>
+                            <th>Diner</th>
+                            <th>Date</th>
+                            <th>Guests</th>
+                            <th>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody id="recent-bookings-list">
+                          <tr><td colspan="5" class="text-center text-muted">No reservations.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div class="dashboard-details-card" style="padding: 20px;">
+                    <h3 style="font-size: 16px;">Recent Food Orders</h3>
+                    <div class="table-responsive mt-15">
+                      <table class="admin-table">
+                        <thead>
+                          <tr>
+                            <th>Ref</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody id="recent-orders-list">
+                          <tr><td colspan="5" class="text-center text-muted">No orders.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 2: Reservations Tab -->
+              <div id="tab-reservations" class="admin-tab-content">
+                <div class="list-filters-card" style="padding: 15px 20px;">
+                  <div class="filter-row-group">
+                    <div class="search-box" style="max-width: 300px;">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                      <input type="text" id="booking-search-input" placeholder="Search by name, code...">
+                    </div>
+                    <div class="filter-controls">
+                      <input type="date" id="booking-date-filter" class="admin-date-picker">
+                      <select id="booking-status-filter" class="admin-select">
+                        <option value="all">All</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="checked-in">Checked-In</option>
+                        <option value="cancelled">Cancelled</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="list-table-card mt-20">
+                  <div class="table-responsive">
+                    <table class="admin-table">
+                      <thead>
+                        <tr>
+                          <th>Ref</th>
+                          <th>Diner Info</th>
+                          <th>Date & Time</th>
+                          <th>Guests</th>
+                          <th>Notes</th>
+                          <th>Status</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="admin-reservations-tbody">
+                        <tr><td colspan="7" class="text-center text-muted">Loading Bookings...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Orders Tab -->
+              <div id="tab-orders" class="admin-tab-content">
+                <div class="list-filters-card" style="padding: 15px 20px;">
+                  <div class="filter-row-group">
+                    <div class="search-box" style="max-width: 300px;">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                      <input type="text" id="order-search-input" placeholder="Search orders...">
+                    </div>
+                    <div class="filter-controls">
+                      <select id="order-status-filter" class="admin-select">
+                        <option value="all">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="preparing">Preparing</option>
+                        <option value="delivery">Out for Delivery</option>
+                        <option value="completed">Completed</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="list-table-card mt-20">
+                  <div class="table-responsive">
+                    <table class="admin-table">
+                      <thead>
+                        <tr>
+                          <th>Order Ref</th>
+                          <th>Customer</th>
+                          <th>Type & Address</th>
+                          <th>Meals ordered</th>
+                          <th>Total</th>
+                          <th>Delivery Rider</th>
+                          <th>Fulfillment</th>
+                        </tr>
+                      </thead>
+                      <tbody id="admin-orders-tbody">
+                        <tr><td colspan="7" class="text-center text-muted">Loading Orders...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 4: Reviews Tab -->
+              <div id="tab-reviews" class="admin-tab-content">
+                <div class="list-table-card">
+                  <div class="table-responsive">
+                    <table class="admin-table">
+                      <thead>
+                        <tr>
+                          <th>Reviewer</th>
+                          <th>Dish Name</th>
+                          <th>Rating</th>
+                          <th>Comment</th>
+                          <th>Date</th>
+                        </tr>
+                      </thead>
+                      <tbody id="admin-reviews-tbody">
+                        <tr><td colspan="5" class="text-center text-muted">Loading Reviews...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 5: Settings Tab -->
+              <div id="tab-settings" class="admin-tab-content">
+                <div class="smtp-status-box">
+                  <div class="smtp-status-item">
+                    <span>Email Delivery Mode:</span>
+                    <strong id="smtp-mode-text" class="status-warning">Checking...</strong>
+                  </div>
+                  <div class="smtp-status-item">
+                    <span>Outgoing Server (SMTP):</span>
+                    <strong id="smtp-host-text">---</strong>
+                  </div>
+                  <div class="smtp-status-item">
+                    <span>Sender Mail Address:</span>
+                    <strong id="smtp-sender-text">---</strong>
+                  </div>
+                </div>
+                <div class="smtp-instructions-box mt-20" style="font-size: 13px;">
+                  <h4 style="color: var(--accent-gold-light); font-size: 15px; margin-bottom: 10px;"><i class="fa-solid fa-circle-info"></i> How to Connect Real Email Sender:</h4>
+                  <p>Open the file <code class="code-path">.env</code> in your project directory and enter SMTP configurations (e.g. Gmail App Password or Sendgrid api). Then restart the server to take effect.</p>
+                </div>
+              </div>
+
+              <!-- Tab 6: Riders Tab -->
+              <div id="tab-riders" class="admin-tab-content">
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: start;">
+                  <!-- Add Rider Form Card -->
+                  <div class="smtp-status-box" style="padding: 20px; display: block; border: 1px solid var(--border-dark); background-color: rgba(255,255,255,0.02); border-radius: 8px;">
+                    <h4 style="color: var(--accent-gold-light); font-size: 15px; margin-bottom: 15px; font-family: var(--font-heading);"><i class="fa-solid fa-user-plus text-gold"></i> Register New Rider</h4>
+                    <form id="admin-add-rider-form" class="modal-form" style="display: flex; flex-direction: column; gap: 12px; padding: 0;">
+                      <div class="form-group" style="margin-bottom: 0;">
+                        <label for="rider-name-input" style="color: var(--text-muted-light); font-size: 12px;">Full Name</label>
+                        <input type="text" id="rider-name-input" placeholder="e.g. John Kamau" required style="padding: 8px; font-size: 14px; color: var(--text-light); background-color: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+                      </div>
+                      <div class="form-group" style="margin-bottom: 0;">
+                        <label for="rider-phone-input" style="color: var(--text-muted-light); font-size: 12px;">Phone Number</label>
+                        <input type="text" id="rider-phone-input" placeholder="e.g. +254 712 345678" required style="padding: 8px; font-size: 14px; color: var(--text-light); background-color: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+                      </div>
+                      <div class="form-group" style="margin-bottom: 0;">
+                        <label for="rider-vehicle-input" style="color: var(--text-muted-light); font-size: 12px;">Vehicle / Plate No.</label>
+                        <input type="text" id="rider-vehicle-input" placeholder="e.g. KMCB 123A (Suzuki)" required style="padding: 8px; font-size: 14px; color: var(--text-light); background-color: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+                      </div>
+                      <div class="form-group" style="margin-bottom: 0;">
+                        <label for="rider-status-input" style="color: var(--text-muted-light); font-size: 12px;">Initial Status</label>
+                        <select id="rider-status-input" class="admin-select" style="width: 100%; height: 38px; color: var(--text-light); background-color: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); padding: 5px;">
+                          <option value="active" style="background-color: var(--bg-dark-alt);">Active (Available)</option>
+                          <option value="busy" style="background-color: var(--bg-dark-alt);">Busy (On Delivery)</option>
+                          <option value="inactive" style="background-color: var(--bg-dark-alt);">Inactive (Offline)</option>
+                        </select>
+                      </div>
+                      <button type="submit" class="btn-primary-orange w-full" style="padding: 10px; font-size: 14px; margin-top: 10px; height: 40px;">Register Rider</button>
+                    </form>
+                  </div>
+
+                  <!-- Riders List Table -->
+                  <div class="list-table-card">
+                    <div class="table-responsive">
+                      <table class="admin-table">
+                        <thead>
+                          <tr>
+                            <th>Rider ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Vehicle & Plate</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                          </tr>
+                        </thead>
+                        <tbody id="admin-riders-tbody">
+                          <tr><td colspan="6" class="text-center text-muted">Loading Riders...</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client-side Javascript Application -->
+  <script src="/js/app.js"></script>
+</body>
+</html>
